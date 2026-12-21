@@ -1,11 +1,11 @@
-FROM maven:3.10.2-eclipse-temurin-25-noble@sha256:9a8540b74334f715df4d5da44c36e99e22b9baa3b60794b1eb217baeeff8a57b as downloadBrowsers
+FROM maven:3.10.3-eclipse-temurin-25-noble@sha256:e865923b6f843aadcfbb825fddd300663cbfac4cb689925f200ce20e061090a8 as downloadBrowsers
 
 COPY pom.xml createinstall.sh ./
 RUN mkdir -p /opt/playwright/browsers && chmod -R 777 /opt/playwright
 RUN ./createinstall.sh
 RUN PLAYWRIGHT_BROWSERS_PATH=/opt/playwright/browsers mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install"
 
-FROM eclipse-temurin:25.0.5.1_2-jre-noble@sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154138fdd
+FROM eclipse-temurin:25.0.5.1_2-jre-noble@sha256:4d4dcd22a86e89648ddee73ca484ae307df38d26c33a7475fe0b0458d2da2c0e
 
 ARG USERNAME=playwright
 ARG USER_UID=999
